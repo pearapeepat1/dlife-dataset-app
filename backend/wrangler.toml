@@ -1,0 +1,31 @@
+name = "dlife-backend"
+account_id = "39111eb21dcd84384235b07a212d3996"
+main = "src/index.ts"
+compatibility_date = "2024-02-02"
+compatibility_flags = ["nodejs_compat"]
+
+# D1 Database Binding
+[[d1_databases]]
+binding = "DB"
+database_name = "dlife-db"
+# TODO: Run `npx wrangler d1 create dlife-db` and paste the returned ID here
+database_id = "INSERT-YOUR-D1-DATABASE-ID-HERE"
+
+# R2 Bucket Binding
+[[r2_buckets]]
+binding = "VIDEOS_BUCKET"
+# TODO: Run `npx wrangler r2 bucket create dlife-videos` to create this bucket
+bucket_name = "sign-language-dataset"
+
+# Cloudflare Access (Optional, for admin routes protection, usually handled via Access dashboard but can be checked in code via headers if behind Access)
+
+[vars]
+BUCKET_NAME = "sign-language-dataset"
+ALLOWED_ORIGIN = "http://localhost:3000"
+# TODO: Find your Account ID in the Cloudflare Dashboard URL (dash.cloudflare.com/<ACCOUNT_ID>)
+R2_ACCOUNT_ID = "39111eb21dcd84384235b07a212d3996"
+
+# Note: R2_ACCESS_KEY_ID and R2_SECRET_ACCESS_KEY should be set via `wrangler secret put`
+# Run the following commands:
+# npx wrangler secret put R2_ACCESS_KEY_ID
+# npx wrangler secret put R2_SECRET_ACCESS_KEY
